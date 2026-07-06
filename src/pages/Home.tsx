@@ -1,7 +1,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Box, Zap, Shield, Layers, MousePointer2 } from 'lucide-react';
+import { ArrowRight, Box, Shield, Layers, MousePointer2 } from 'lucide-react';
+import Cubes from '../components/Cubes';
 
 const FeatureCard = ({ icon: Icon, title, desc, delay }: any) => (
   <motion.div 
@@ -23,24 +24,34 @@ export const Home: React.FC = () => {
   return (
     <div className="min-h-screen bg-slate-50 overflow-x-hidden">
       {/* Hero Section */}
-      <section className="relative pt-32 pb-20 px-6">
-        <div className="max-w-7xl mx-auto text-center relative z-10">
-          <motion.div
-            initial={{ scale: 0.9, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-indigo-50 text-indigo-600 rounded-full text-sm font-bold mb-8"
-          >
-            <Zap size={16} />
-            NEXT-GEN CMF ENGINE
-          </motion.div>
-          
+      <section className="relative min-h-[760px] pt-32 pb-24 px-6 flex items-center overflow-hidden">
+        <div className="absolute inset-0 flex items-center justify-center pointer-events-auto opacity-35 md:opacity-45">
+          <Cubes
+            gridSize={10}
+            gridRows={4}
+            maxAngle={35}
+            radius={4}
+            borderStyle="2px solid rgba(255,255,255,0.8)"
+            faceColor="#141827"
+            rippleColor="#4ECDC4"
+            rippleSpeed={1.6}
+            cellGap={10}
+            cubeEdgeSize={75}
+            faceRadius="17px"
+            shadow="0 22px 40px rgba(15, 23, 42, 0.18)"
+            autoAnimate
+            rippleOnClick
+          />
+        </div>
+        <div className="absolute inset-0 bg-gradient-to-b from-slate-50/90 via-slate-50/75 to-slate-50 pointer-events-none" />
+        <div className="max-w-7xl mx-auto text-center relative z-10 pointer-events-none">
           <motion.h1 
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.1 }}
             className="text-6xl md:text-8xl font-black text-slate-900 tracking-tight mb-8"
           >
-            Visualize <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600">Materials</span> <br />
+            Visualize <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600">CMF</span> <br />
             in Real-Time.
           </motion.h1>
 
@@ -58,7 +69,7 @@ export const Home: React.FC = () => {
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.3 }}
-            className="flex flex-col sm:flex-row items-center justify-center gap-4"
+            className="flex flex-col sm:flex-row items-center justify-center gap-4 pointer-events-auto"
           >
             <Link to="/studio" className="px-8 py-4 bg-slate-900 text-white rounded-2xl font-bold flex items-center gap-2 hover:bg-indigo-600 hover:scale-105 transition-all shadow-xl shadow-indigo-200">
               Open Studio <ArrowRight size={20} />
@@ -69,19 +80,6 @@ export const Home: React.FC = () => {
           </motion.div>
         </div>
 
-        {/* Geometric Decor */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full pointer-events-none overflow-hidden">
-          <motion.div 
-            animate={{ rotate: 360 }}
-            transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-            className="absolute -top-20 -left-20 w-96 h-96 bg-indigo-400/10 rounded-[4rem] blur-3xl"
-          />
-          <motion.div 
-            animate={{ rotate: -360 }}
-            transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-            className="absolute top-40 -right-20 w-80 h-80 bg-purple-400/10 rounded-full blur-3xl"
-          />
-        </div>
       </section>
 
       {/* Features Grid */}

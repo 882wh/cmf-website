@@ -21,8 +21,8 @@ export const PreviewObject: React.FC<PreviewObjectProps> = ({ state }) => {
     <Float speed={2} rotationIntensity={0.5} floatIntensity={0.5}>
       <RoundedBox
         ref={meshRef}
-        args={[2, 2, 2]}
-        radius={0.4}
+        args={[1.8, 1.8, 1.8]}
+        radius={0.36}
         smoothness={10}
         castShadow
       >

@@ -1,11 +1,11 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Box, User } from 'lucide-react';
+import { Box } from 'lucide-react';
+import PillNav from './PillNav';
 
 export const Navbar: React.FC = () => {
   const location = useLocation();
-  const isStudio = location.pathname === '/studio';
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 flex justify-center p-6 pointer-events-none">
@@ -23,17 +23,18 @@ export const Navbar: React.FC = () => {
 
         <div className="h-4 w-[1px] bg-slate-200" />
 
-        <div className="flex items-center gap-6">
-          <Link to="/" className="text-sm font-medium text-slate-600 hover:text-indigo-600 transition-colors">Home</Link>
-          <Link to="/studio" className={`text-sm font-medium transition-colors ${isStudio ? 'text-indigo-600' : 'text-slate-600 hover:text-indigo-600'}`}>Studio</Link>
-        </div>
-
-        <div className="h-4 w-[1px] bg-slate-200" />
-
-        <Link to="/auth" className="flex items-center gap-2 px-4 py-1.5 bg-slate-900 text-white rounded-full text-sm font-semibold hover:bg-indigo-600 transition-all">
-          <User size={14} />
-          Sign In
-        </Link>
+        <PillNav
+          items={[
+            { label: 'Home', href: '/' },
+            { label: 'Studio', href: '/studio' },
+            { label: 'Sign In', href: '/auth' },
+          ]}
+          activeHref={location.pathname}
+          baseColor="#111827"
+          pillColor="rgba(255, 255, 255, 0.62)"
+          pillTextColor="#475569"
+          hoveredPillTextColor="#ffffff"
+        />
       </motion.div>
     </nav>
   );
